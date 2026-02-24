@@ -1,0 +1,66 @@
+version: '3'
+services:
+  database:
+    container_name: hogoplaces-svrc-database
+    image: "postgres:15.1-alpine"
+    hostname: hogoplaces-svrc-database
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-hogo}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-hogo}
+      - POSTGRES_DB=${POSTGRES_DB:-hogoplaces}
+    command: postgres -c 'max_connections=1000'
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - hogoplaces_network
+    restart: unless-stopped
+
+  pgadmin:
+    container_name: hogoplaces-svrc-pgadmin
+    image: dpage/pgadmin4
+    depends_on:
+      - database
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin4@pgadmin.org}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-hogo}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmindata:/var/lib/pgadmin
+    ports:
+      - ${PGADMIN_PORT:-5050}:80
+    networks:
+      - hogoplaces_network
+    restart: unless-stopped
+
+  rabbitmq:
+    container_name: hogoplaces-svrc-rabbitmq
+    image: rabbitmq:management
+    environment:
+      - RABBITMQ_DEFAULT_USER=hogo
+      - RABBITMQ_DEFAULT_PASS=hogo
+    ports:
+      - 5673:5672
+      - 15673:15672
+    volumes:
+      - rabbitmqdata:/var/lib/rabbitmq/
+      - rabbitmqlog:/var/log/rabbitmq
+    networks:
+      - hogoplaces_network
+
+networks:
+  hogoplaces_network:
+    driver: bridge
+
+volumes:
+  pgdata:
+    external: true
+  pgadmindata:
+    external: true
+  rabbitmqdata:
+    external: true
+  rabbitmqlog:
+    external: true
+
+

@@ -1,0 +1,3 @@
+artifactory_user=hogo-dev
+artifactory_contextUrl=https://nde.hogo-group.com/artifactory
+artifactory_token=

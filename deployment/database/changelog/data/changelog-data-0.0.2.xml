@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+		xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd">
+	<changeSet author="Dorcel" id="changelog-data-002" failOnError="true">
+		<comment>Insertion categories</comment>
+		<sql>
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(1, 'la la-cutlery', '/img/cat1.jpg', true, false, true, 'primary', 'restaurant');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(2, 'la la-map-marker', '/img/cat1.jpg', true, false, true, 'success', 'places');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(3, 'la la-shopping-cart', '/img/cat1.jpg', true, false, true, 'warning', 'shopping');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(4, 'la la-bank', '/img/cat1.jpg', true, false, false, 'info', 'arthistory');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(5, 'la la-bed', '/img/cat1.jpg', true, false, true, 'danger', 'hotels');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(6, 'la la-glass', '/img/cat1.jpg', true, false, false, 'secondary', 'fooddrink');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(7, 'la la-heartbeat', '/img/cat1.jpg', true, false, false, 'primary', 'healthcare');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(8, 'la la-leaf', '/img/cat1.jpg', true, false, false, 'warning', 'agriculture');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(9, 'la la-calculator', '/img/cat1.jpg', true, false, false, 'success', 'fitness');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(10, 'la la-laptop', '/img/cat1.jpg', true, false, false, 'primary', 'technology');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(11, 'la la-television', '/img/cat1.jpg', true, false, false, 'info', 'media');
+			INSERT INTO categories(id, icon, image, visible, deleted, display_on_home_page, home_page_color, code) VALUES(12, 'la la-money', '/img/cat1.jpg', true, false, false, 'warning', 'business');
+
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(1, 1, 'EN', 'Restaurants');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(2, 1, 'FR', 'Restaurants');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(3, 2, 'EN', 'Places');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(4, 2, 'FR', 'Lieux');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(5, 3, 'EN', 'Shopping');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(6, 3, 'FR', 'Shopping');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(7, 4, 'EN', 'Arts &amp; History');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(8, 4, 'FR', 'Histoire &amp; art');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(9, 5, 'EN', 'Hotels');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(10, 5, 'FR', 'Hôtels');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(11, 6, 'EN', 'Food &amp; Drink');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(12, 6, 'FR', 'Nourriture &amp; boisson');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(13, 7, 'EN', 'Health Care');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(14, 7, 'FR', 'Soins de santé');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(15, 8, 'EN', 'Agriculture');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(16, 8, 'FR', 'Agriculture');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(17, 9, 'EN', 'Fitness');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(18, 9, 'FR', 'Fitness');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(19, 10, 'EN', 'Technology');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(20, 10, 'FR', 'Technologie');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(21, 11, 'EN', 'Media');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(22, 11, 'FR', 'Media');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(23, 12, 'EN', 'Business');
+			INSERT INTO category_descriptions(id, category_id, language, name) VALUES(24, 12, 'FR', 'Business');
+		</sql>
+	</changeSet>
+</databaseChangeLog>

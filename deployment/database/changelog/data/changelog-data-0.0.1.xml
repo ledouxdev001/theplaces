@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+		xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd">
+	<changeSet author="Segue" id="changelog-data-001" failOnError="true">
+		<comment>Populate systemproperties</comment>
+		<sql>
+			INSERT INTO system_properties (name, value) VALUES ('home.path', '/usr/local/hogo/places');
+			INSERT INTO system_properties (name, value) VALUES ('listing.files.root-path', 'listings');
+			INSERT INTO system_properties (name, value) VALUES ('user.files.root-path', 'users');
+			INSERT INTO system_properties (name, value) VALUES ('claim.files.root-path', 'claims');
+			INSERT INTO system_properties (name, value) VALUES ('listing.min.popular-review', '30');
+			INSERT INTO system_properties (name, value) VALUES ('listing.min.popular-rating', '3');
+			INSERT INTO system_properties (name, value) VALUES ('listing.min.popular-favourite', '20');
+			INSERT INTO system_properties (name, value) VALUES ('listing.max.image', '1');
+			INSERT INTO system_properties (name, value) VALUES ('banners.files.root-path', 'banners');
+			INSERT INTO system_properties (name, value) VALUES ('customers.files.root-path', 'customers');
+			INSERT INTO system_properties (name, value) VALUES ('categories.files.root-path', 'categories');
+			INSERT INTO system_properties (name, value) VALUES ('cities.files.root-path', 'cities');
+
+
+			INSERT INTO currencies (id, name, code, symbol, iso) VALUES('950', 'CFA', 'CFA', 'CFA', 'CFA');
+			INSERT INTO currencies (id, name, code, symbol, iso) VALUES('951', 'DOLLAR US', 'DOLLAR', '$', '$');
+			INSERT INTO currencies (id, name, code, symbol, iso) VALUES('952', 'DOLLAR CAD', 'CAD', 'CAD', 'CAD');
+
+			INSERT INTO countries (id, code, alpha_code2, alpha_code3, name_en, name_fr, default_currency_id)
+			VALUES ('cameroon', '237', 'CM', 'CMR', 'Cameroon', 'Cameroun', '951'),
+			('canada', '1', 'CA', 'CAN', 'Canada', 'Canada', '952'),
+			('united_states', '1', 'US', 'USA', 'United States', 'États Unis', '951');
+
+			INSERT INTO states (id, country_id, code)
+			VALUES (1, 'united_states', 'CA');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (1, 1, 'FR', 'Californie');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (2, 1, 'EN', 'California');
+			INSERT INTO cities (id, state_id, image, code)
+			VALUES (1, 1, '/assets/img/place1.jpg', 'LA');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (1, 1, 'FR', 'Los Angeles');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (2, 1, 'EN', 'Los Angeles');
+
+			INSERT INTO states (id, country_id, code)
+			VALUES (2, 'canada', 'QC');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (3, 2, 'FR', 'Québec');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (4, 2, 'EN', 'Quebec');
+			INSERT INTO cities (id, state_id, image, code)
+			VALUES (2, 2, '/assets/img/place1.jpg', 'MTL');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (3, 2, 'FR', 'Montréal');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (4, 2, 'EN', 'Montreal');
+			INSERT INTO cities (id, state_id, image,code)
+			VALUES (3, 2, '/assets/img/place1.jpg','SJSR');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (5, 3, 'FR', 'Saint-Jean-sur-Richelieu');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (6, 3, 'EN', 'Saint-Jean-sur-Richelieu');
+
+			INSERT INTO states (id, country_id, code)
+			VALUES (3, 'cameroon', 'LIT');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (5, 3, 'FR', 'Littoral');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (6, 3, 'EN', 'Littoral');
+			INSERT INTO cities (id, state_id, image,code)
+			VALUES (4, 3, '/assets/img/place1.jpg', 'DLA');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (7, 4, 'FR', 'Douala');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (8, 4, 'EN', 'Douala');
+
+			INSERT INTO states (id, country_id, code)
+			VALUES (4, 'cameroon', 'OU');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (7, 4, 'FR', 'Ouest');
+			INSERT INTO state_descriptions (id, state_id, language, name)
+			VALUES (8, 4, 'EN', 'West');
+			INSERT INTO cities (id, state_id, image,code)
+			VALUES (5, 4, '/assets/img/place1.jpg','BAF');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (9, 5, 'FR', 'Bafoussam');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (10, 5, 'EN', 'Bafoussam');
+			INSERT INTO cities (id, state_id, image,code)
+			VALUES (6, 4, '/assets/img/place1.jpg', 'BAL');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (11, 6, 'FR', 'Baleng');
+			INSERT INTO city_descriptions (id, city_id, language, name)
+			VALUES (12, 6, 'EN', 'Baleng');
+
+		  INSERT INTO users (id, first_name, last_name, email_address, hash_password, language, enabled, deleted)
+		  VALUES (1, 'luigi', 'Kart', 'luigi.kart@hogoplaces.com', 'luigi', 'EN', true, false),
+		  (2, 'Mario', 'Kart', 'mario.kart@hogoplaces.com', 'mario', 'EN', true, false),
+		  (3, 'kimbo', 'Fatou', 'kimbo.fatou@hogoplaces.com', 'kimbo', 'EN', true, false);
+	</sql>
+  </changeSet>
+</databaseChangeLog>

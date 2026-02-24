@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    hikari:
+      connectionTimeout: 30000
+      maximumPoolSize: 100
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:hogoplaces;DB_CLOSE_DELAY=-1
+    username: sa
+    password: sa
+  jpa:
+    database: H2
+    hibernate:
+      dialect: org.hibernate.dialect.H2Dialect

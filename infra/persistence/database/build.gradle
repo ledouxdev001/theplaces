@@ -1,0 +1,41 @@
+
+dependencies {
+   runtimeOnly 'org.postgresql:postgresql:42.5.0'
+   runtimeOnly 'org.liquibase:liquibase-core:3.5.3'
+}
+
+
+/***************
+ Define variables
+***************/
+
+jar {
+    archiveFileName = "hogopage-srvc-database.jar"
+}
+
+task zipDbChanges(type: Zip) {
+   from "$rootDir/deployment/database/sql/"
+   
+   destinationDir file("$rootDir/artifacts")
+   archiveName 'database-updates.zip'
+}
+// To force task execution
+zipDbChanges.outputs.upToDateWhen{false}
+
+task generateJar(dependsOn: ['jar', 'zipDbChanges'], type: Copy) {
+    into "$rootDir/artifacts/lib"
+    from configurations.runtimeClasspath
+}
+
+task generateBuild(type: Zip) {
+   from(file("$rootDir/artifacts/lib")) {
+      include "*.jar"
+   }
+   destinationDir file("$rootDir/artifacts")
+   archiveName 'database-lib.zip'
+}
+generateBuild.dependsOn generateJar
+
+jar.finalizedBy(generateBuild)
+
+

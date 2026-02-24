@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+		xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd">
+	<changeSet author="Dorcel" id="changelog-data-004" failOnError="true">
+		<comment>Insertion listing </comment>
+		<sql>
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(1,'koko@popom.fr', false, 2.4, now(), now(), true, false, 1, 1, 'ONLINE');
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(2,'magot.dogot@popom.de', false, 55.4, now(), now(), true, false, 1, 1, 'ONLINE');
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(3,'koko@popom.fr', false, 2.4, now(), now(), true, false, 2, 1, 'ONLINE');
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(4,'magot.dogot@popom.de', false, 55.4, now(), now(), true, false, 1, 1, 'ONLINE');
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(5,'koko@popom.fr', false, 2.4, now(), now(), true, false, 2, 1, 'ONLINE');
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(6,'magot.dogot@popom.de', false, 55.4, now(), now(), true, false, 2, 1, 'ONLINE');
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(7,'magot@dogot.de', false, 55.4, now(), now(), true, false, 2, 1, 'ONLINE');
+			INSERT INTO listings(id,email_address,all_time_opened,price,creation_date,last_modification_date,enabled,deleted, user_id, version, status) VALUES(8,'magot@popom.de', false, 55.4, now(), now(), true, false, 3, 1, 'IN_REVIEW');
+			SELECT setval('listings_id_sequence', 8);
+
+			INSERT INTO listing_settings (id, listing_id, name, value) VALUES (1, 1, 'listing.max.image', '1');
+			SELECT setval('listing_settings_id_sequence', 2);
+
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(1, 1, 'united_states', 1, 1, 1.0, 'Belle terre', '675959475', true);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(2, 2, 'canada', 2, 2, 1.0, 'charlemagne', '675959475', true);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(3, 2, 'canada', 2, 3, 1.0, 'Belle terre', '675959475', false);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(4, 3, 'canada', 2, 2, 1.0, 'charlemagne', '675959475', true);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(5, 4, 'canada', 2, 2, 1.0, 'Belle terre', '675959475', true);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(6, 4, 'canada', 2, 3, 1.0, 'charlemagne', '675959475', false);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(7, 5, 'cameroon', 3, 4, 1.0, 'charlemagne', '675959475', true);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(8, 5, 'cameroon', 4, 5, 1.0, 'charlemagne', '675959475', false);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(9, 6, 'cameroon', 4, 5, 1.0, 'charlemagne', '675959475', true);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(10, 6, 'cameroon', 4, 6, 1.0, 'charlemagne', '675959475', false);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(11, 7, 'cameroon', 4, 6, 1.0, 'charlemagne', '675959475', true);
+			INSERT INTO listing_locations(id, listing_id, country_id, state_id, city_id, version, full_address, phone_number, default_location) VALUES(12, 8, 'canada', 2, 3, 1.0, 'Belle terre', '675959475', true);
+			SELECT setval('listing_locations_id_sequence', 12);
+
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(1, 1, 1.0, 'FR', 'LEDOUX PLACE fr', 'tagline', 'LEDOUX PLACE', 'ledoux,place');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(2, 1, 1.0, 'EN', 'LEDOUX PLACE en', 'tagline', 'LEDOUX PLACE', 'ledoux,place');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(3, 2, 1.0, 'FR', 'PLACE fr', 'tagline', 'PLACE FR', 'place');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(4, 2, 1.0, 'EN', 'PLACE en', 'tagline', 'LEDOUX PLACE', 'place');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(5, 3, 1.0, 'FR', 'Sydney restaurant', 'tagline', 'LEDOUX PLACE', 'sydney,restaurant');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(6, 3, 1.0, 'EN', 'Sydney restaurant en', 'tagline', 'LEDOUX PLACE', 'sydney,restaurant');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(7, 4, 1.0, 'FR', 'Les caveurs', 'tagline', 'PLACE FR', 'caveurs');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(8, 4, 1.0, 'EN', 'The caveurs', 'tagline', 'LEDOUX PLACE', 'caveurs');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(9, 5, 1.0, 'FR', 'Mama Yossa BHB', 'tagline', 'LEDOUX PLACE', 'yossa');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(10, 5, 1.0, 'EN', 'Mama Yossa BHB en', 'tagline', 'LEDOUX PLACE', 'yossa');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(11, 6, 1.0, 'FR', 'Dernier virage ', 'tagline', 'PLACE FR', 'dernier,virage');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(12, 6, 1.0, 'EN', 'The last virage', 'tagline', 'LEDOUX PLACE', 'last,virage');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(13, 7, 1.0, 'FR', 'Glacier Viral ', 'Gouter c boon!', 'Glacier', 'glace,vanille');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(14, 7, 1.0, 'EN', 'Viral GlaZier', 'Taste it! it is tastyy!', 'Glazer', 'glace,vanilla');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(15, 8, 1.0, 'FR', 'Sports ', 'Sport!', 'Sport', 'corps,force');
+			INSERT INTO listing_descriptions(id, listing_id, version, language, name, tag_line, description, tags) VALUES(16, 8, 1.0, 'EN', 'Sports', 'Sport!', 'Sport', 'bodybuild,running');
+
+			SELECT setval('listing_descriptions_id_sequence', 16);
+
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(1, 1, true);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(1, 2, false);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(2, 1, true);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(3, 2, true);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(4, 3, true);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(5, 1, true);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(6, 4, true);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(7, 4, true);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(7, 5, false);
+			INSERT INTO listing_categories(listing_id,category_id, default_category) VALUES(8, 1, true);
+
+			INSERT INTO listing_images(id, listing_id,version,client_id,original_name, extension,default_image,mime_type,deleted) VALUES(1, 1, 1.0, 'client_id_1', 'p1.jpg', 'jpg', true, 'image/jpg', false);
+			INSERT INTO listing_images(id, listing_id,version,client_id,original_name, extension,default_image,mime_type,deleted) VALUES(2, 2, 1.0, 'client_id_2', 'p1.jpg', 'jpg', true, 'image/jpg', false);
+			INSERT INTO listing_images(id, listing_id,version,client_id,original_name, extension,default_image,mime_type,deleted) VALUES(3, 3, 1.0, 'client_id_3', 'p1.jpg', 'jpg', true, 'image/jpg', false);
+			INSERT INTO listing_images(id, listing_id,version,client_id,original_name, extension,default_image,mime_type,deleted) VALUES(4, 4, 1.0, 'client_id_4', 'p1.jpg', 'jpg', true, 'image/jpg', false);
+			INSERT INTO listing_images(id, listing_id,version,client_id,original_name, extension,default_image,mime_type,deleted) VALUES(5, 5, 1.0, 'client_id_5', 'p1.jpg', 'jpg', true, 'image/jpg', false);
+			INSERT INTO listing_images(id, listing_id,version,client_id,original_name, extension,default_image,mime_type,deleted) VALUES(6, 6, 1.0, 'client_id_6', 'p1.jpg', 'jpg', true, 'image/jpg', false);
+			SELECT setval('listing_images_id_sequence', 6);
+
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (1, 1 ,1 , 'THURSDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (2, 1, 1, 'SUNDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (3, 1, 1, 'MONDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (4, 1, 1, 'TUESDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (5, 1, 1, 'WEDNESDAY', true, '','');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (6, 1, 1, 'FRIDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (7, 1, 1, 'SATURDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (8, 2, 1, 'MONDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (9, 2, 1, 'SATURDAY', false, '12:00', '14:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (10, 2 ,1 ,'THURSDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (11, 2, 1, 'SUNDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (12, 2, 1, 'TUESDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (13, 2, 1, 'WEDNESDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (14, 2, 1, 'FRIDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (15, 3, 1, 'MONDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (16, 3, 1, 'SATURDAY', false, '12:00', '14:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (17, 3 ,1 , 'THURSDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (18, 3, 1, 'SUNDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (19, 3, 1, 'TUESDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (20, 3, 1, 'WEDNESDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (21, 3, 1, 'FRIDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (22, 4, 1, 'MONDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (23, 4, 1, 'SATURDAY', false, '12:00', '14:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (24, 4 ,1 , 'THURSDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (25, 4, 1, 'SUNDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (26, 4, 1, 'TUESDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (27, 4, 1, 'WEDNESDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (28, 4, 1, 'FRIDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (29, 5, 1, 'MONDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (30, 5, 1, 'SATURDAY', false, '12:00', '14:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (31, 5 ,1, 'THURSDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (32, 5, 1, 'SUNDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (33, 5, 1, 'TUESDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (34, 5, 1, 'WEDNESDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (35, 5, 1, 'FRIDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (36, 6, 1, 'MONDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (37, 6, 1, 'SATURDAY', false, '12:00', '14:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (38, 6, 1, 'THURSDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (39, 6, 1, 'SUNDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (40, 6, 1, 'TUESDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (41, 6, 1, 'WEDNESDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (42, 6, 1, 'FRIDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (43, 7, 1, 'MONDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (44, 7, 1, 'SATURDAY', false, '12:00', '14:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (45, 7, 1, 'THURSDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (46, 7, 1, 'SUNDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (47, 7, 1, 'TUESDAY', false, '08:00', '17:00');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (48, 7, 1, 'WEDNESDAY', true, '', '');
+			INSERT INTO listing_open_hours (id, listing_id, version, opened_day, closed, opening_hour, closing_hour) VALUES (49, 7, 1, 'FRIDAY', false, '08:00', '17:00');
+			SELECT setval('listing_open_hours_id_sequence', 49);
+
+			INSERT INTO listing_favourites(user_id, listing_id) VALUES (1, 1);
+			INSERT INTO listing_favourites(user_id, listing_id) VALUES (2, 1);
+			INSERT INTO listing_favourites(user_id, listing_id) VALUES (2, 2);
+
+			INSERT INTO listing_badges(id, listing_id, favourites, featured, review_count) VALUES (1, 1, 2, true, 3);
+			INSERT INTO listing_badges(id, listing_id, favourites, featured, review_count) VALUES (2, 2, 1, false, 1);
+			SELECT setval('listing_badges_id_sequence', 2);
+
+			INSERT INTO listing_faqs(id, listing_id) VALUES(1, 1);
+			INSERT INTO listing_faqs(id, listing_id) VALUES(2, 1);
+			SELECT setval('listing_faqs_id_sequence', 2);
+
+			INSERT INTO listing_faq_descriptions(id, faq_id, version, language, name, description) VALUES(1, 1, 1, 'FR', 'Question 1er', 'Description 1er');
+			INSERT INTO listing_faq_descriptions(id, faq_id, version, language, name, description) VALUES(2, 1, 1, 'EN', 'Question 1st', 'Description 1st');
+			INSERT INTO listing_faq_descriptions(id, faq_id, version, language, name, description) VALUES(3, 2, 1, 'FR', 'Question 2e', 'Description 2e');
+			INSERT INTO listing_faq_descriptions(id, faq_id, version, language, name, description) VALUES(4, 2, 1, 'EN', 'Question 2nd', 'Description 2nd');
+			SELECT setval('listing_faq_descriptions_id_sequence', 4);
+
+			INSERT INTO listing_features VALUES(1, 1, 'accept_bank');
+			INSERT INTO listing_features VALUES(2, 1, 'internet');
+			INSERT INTO listing_features VALUES(3, 6, 'internet');
+			INSERT INTO listing_features VALUES(4, 5, 'internet');
+			SELECT setval('listing_features_id_sequence',4);
+
+			INSERT INTO listing_reviews(id, listing_id, author_id, version, message, creation_date, rating,
+					deleted, status) VALUES(1, 1, 1, 1, 'Review 1', now(), 3, false, 'ONLINE');
+			INSERT INTO listing_reviews(id, listing_id, author_id, version, parent_id, message, creation_date, rating,
+			 deleted, status) VALUES(2, 1, 3, 1, 1, 'Reply to review 1', now(), 3, false, 'ONLINE');
+			INSERT INTO listing_reviews(id, listing_id, author_id, version, message, creation_date, rating,
+			deleted, status) VALUES(3, 1, 1, 1, 'Review 2', now(), 3, false, 'ONLINE');
+
+			INSERT INTO listing_reviews(id, listing_id, author_id, version, message, creation_date, rating,
+					deleted, status) VALUES(4, 1, 2, 1, 'Review 3', now(), 5, false, 'ONLINE');
+			SELECT setval('listing_reviews_id_sequence', 4);
+
+			INSERT INTO listing_ratings VALUES (1, 1, 3.5, 1, now(), null);
+			SELECT setval('listing_ratings_id_sequence',1);
+
+			INSERT INTO listing_pricings VALUES(1, 1, 0, 500, 'UNIQUE', 951);
+			INSERT INTO listing_pricings VALUES(2, 2, 0, 500, 'UNIQUE', 952);
+			INSERT INTO listing_pricings VALUES(3, 3, 0, 500, 'UNIQUE', 952);
+			INSERT INTO listing_pricings VALUES(4, 4, 0, 500, 'UNIQUE', 952);
+			INSERT INTO listing_pricings VALUES(5, 6, 0, 500, 'UNIQUE', 950);
+			INSERT INTO listing_pricings VALUES(6, 5, 0, 900, 'UNIQUE', 950);
+			INSERT INTO listing_pricings VALUES(7, 7, 0, 520, 'UNIQUE', 950);
+			SELECT setval('listing_pricings_id_sequence',7);
+
+			INSERT INTO newsletter_contacts (id, email_address, extra, language, creation_date, confirmed_date, confirmed, http_referer)
+			VALUES (1, 'cody@gakpo.com', 'Je voudrais reçevoir des infos hebdomadairement.', 'FR', now(), now(), true, 'https://localhost:3000/hogoplaces'),
+					 (2, 'andy@robertson.com', 'I want to subscribe', 'EN', now(), null, false, 'https://facebook.com'),
+					 (3, 'kaeruy@mitoma.com', 'Alligator kossaimassu', 'EN', now(), null, false, 'https://facebook.com');
+			SELECT setval('newsletter_contacts_id_sequence',3);
+
+			INSERT INTO listing_claims (id, listing_id, author_id, version, message, status)
+											VALUES (1, 7, 1, 1, 'This is my listings', 'IN_REVIEW'),
+													 (2, 7, 2, 1, 'No, this is mine, This is my listings', 'IN_REVIEW'),
+													 (3, 8, 2, 1, 'Remove This listings, i am done with it', 'NEW'),
+													 (4, 8, 1, 1, 'Someone has stolen the name of this listing. this is mine', 'CLOSED');
+			INSERT INTO listing_claims (id, listing_id, author_id, version, message, status, creation_date)
+			VALUES (5, 7, 1, 1, 'Someone has stolen the name of this listing. this is mine', 'CLOSED', '2019-12-23 14:39:53.662522-05');
+			SELECT setval('listing_claims_id_sequence',5);
+
+			INSERT INTO listing_abuses (id, listing_id, author_id, version, message, status)
+			VALUES (1, 7, 1, 1, 'This is a bad listing', 'IN_REVIEW'),
+			(2, 4, 1, 1, 'No, Stop that!', 'CLOSED'),
+			(3, 5, 1, 1, 'Remove This listings, i am done with it', 'ACCEPTED');
+			SELECT setval('listing_abuses_id_sequence',3);
+		</sql>
+	</changeSet>
+</databaseChangeLog>

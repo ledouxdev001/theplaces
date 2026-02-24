@@ -1,0 +1,13 @@
+/.gradle/
+/build/
+.DS_Store
+.classpath
+.idea/
+.project
+.settings/
+artifacts/
+*/build
+build
+.env
+server
+gradle.properties

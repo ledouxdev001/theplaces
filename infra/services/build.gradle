@@ -1,0 +1,33 @@
+plugins {
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+    id 'java'
+}
+
+group 'com.hogo.places.srvc.services'
+
+dependencies {
+    implementation project(':core')
+    //implementation 'com.bazoutech:bazoutech-core-impl:1.0.4'
+
+    implementation 'org.springframework.data:spring-data-jpa:2.7.5'
+    implementation 'com.google.guava:guava:32.0.1-jre'
+
+    testImplementation 'org.assertj:assertj-core:3.13.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:4.8.0'
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+test {
+    useJUnitPlatform()
+}
+
+if(project.plugins.findPlugin('com.jfrog.artifactory')) {
+    artifactoryPublish.skip = true;
+    artifactoryPublish.onlyIf {false};
+}
+
+
+

@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd">
+   <changeSet author="Segue" id="changelog-schema-003" failOnError="true">
+      <comment>Add listings</comment>
+      <sql>
+         CREATE TABLE IF NOT EXISTS listings (
+            id bigint PRIMARY KEY,
+            email_address varchar(256) NOT NULL,
+            user_id bigint NOT NULL references users(id),
+            all_time_opened boolean default false,
+            version bigint,
+            short_link TEXT,
+            price numeric(8, 2),
+            agreed boolean default false,
+            status varchar(20) NOT NULL,
+            views bigint,
+            user_creation_date timestamp without time zone,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default now(),
+            publication_date timestamp without time zone,
+            enabled boolean default true,
+            deleted boolean default false
+         );
+         CREATE SEQUENCE listings_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_categories (
+            listing_id bigint references listings(id) NOT NULL,
+            category_id bigint references categories(id) NOT NULL,
+            default_category boolean default false
+         );
+         ALTER TABLE listing_categories ADD CONSTRAINT listing_categories_key PRIMARY KEY (listing_id, category_id);
+
+         CREATE TABLE IF NOT EXISTS listing_locations (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id) NOT NULL,
+            country_id varchar(48) references countries(id) NOT NULL,
+            state_id bigint references states(id) NOT NULL,
+            city_id bigint references cities(id) NOT NULL,
+            version bigint,
+            hidden boolean default false,
+            default_location boolean default false,
+            full_address TEXT,
+            phone_number varchar(15),
+            telephone varchar(15),
+            email_address TEXT,
+            website TEXT,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default now(),
+            deleted boolean default false
+         );
+         CREATE SEQUENCE listing_locations_id_sequence START WITH 1 INCREMENT BY 1;
+         ALTER TABLE listing_locations ADD CONSTRAINT listing_locations_listingId_countryId_stateId_cityId_Unique UNIQUE (listing_id, country_id, state_id, city_id);
+
+         CREATE TABLE IF NOT EXISTS listing_descriptions (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id) NOT NULL,
+            version bigint,
+            language varchar(12),
+            tag_line varchar(256),
+            tags TEXT,
+            name varchar(256),
+            description text
+         );
+         CREATE SEQUENCE listing_descriptions_id_sequence START WITH 1 INCREMENT BY 1;
+         CREATE UNIQUE INDEX listing_descriptions_name_idx ON listing_descriptions(lower(language), lower(name));
+
+         CREATE TABLE IF NOT EXISTS listing_reviews (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id) NOT NULL,
+            parent_id bigint,
+            author_id bigint references users(id) NOT NULL,
+            message TEXT,
+            rating int NOT NULL,
+            user_local_date_time_creation timestamp without time zone,
+            version bigint,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default NULL,
+            deleted boolean default false,
+            status varchar(20) NOT NULL
+         );
+         CREATE SEQUENCE listing_reviews_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_images (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            version bigint,
+            client_id varchar(256),
+            original_name varchar(256),
+            extension varchar(5),
+            mime_type varchar(256),
+            default_image boolean default false,
+            deleted boolean default false,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default NULL
+         );
+         CREATE SEQUENCE listing_images_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_open_hours (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            version bigint,
+            opened_day varchar(15),
+            closed boolean default false,
+            opening_hour varchar(30),
+            closing_hour varchar(30)
+         );
+         CREATE SEQUENCE listing_open_hours_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_socials (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            social_media_id VARCHAR(25) references social_medias(id),
+            version bigint,
+            url TEXT,
+            deleted boolean default false
+         );
+         CREATE SEQUENCE listing_socials_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_features (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id) NOT NULL,
+            feature_id VARCHAR(50) references features(id) NOT NULL
+         );
+         CREATE SEQUENCE listing_features_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_faqs (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            version bigserial,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default now(),
+            deleted boolean default false
+         );
+         CREATE SEQUENCE listing_faqs_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_faq_descriptions (
+            id bigint PRIMARY KEY,
+            faq_id bigint references listing_faqs(id) NOT NULL,
+            version bigint,
+            language varchar(12),
+            name varchar(256),
+            description text
+         );
+         CREATE SEQUENCE listing_faq_descriptions_id_sequence START WITH 1 INCREMENT BY 1;
+         CREATE UNIQUE INDEX listing_faq_descriptions_name_idx ON listing_faq_descriptions(faq_id, lower(language));
+         CREATE UNIQUE INDEX listing_faq_descriptions_tags_idx ON listing_faq_descriptions(faq_id, lower(language));
+
+         CREATE TABLE listing_favourites(
+            user_id bigint references users(id),
+            listing_id bigint references listings(id)
+         );
+         ALTER TABLE listing_favourites ADD CONSTRAINT listing_favourites_key PRIMARY KEY (user_id, listing_id);
+
+         CREATE TABLE IF NOT EXISTS listing_claims (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            author_id bigint references users(id),
+            version bigint,
+            file_proof text,
+            message text,
+            status varchar(20) NOT NULL,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default now(),
+            deleted boolean default false
+         );
+         CREATE SEQUENCE listing_claims_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS claim_file_proofs (
+            id bigint PRIMARY KEY,
+            claim_id bigint references listing_claims(id),
+            version bigint,
+            client_id varchar(256),
+            original_name varchar(256),
+            extension varchar(5),
+            mime_type varchar(256),
+            deleted boolean default false,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default NULL
+         );
+         CREATE SEQUENCE claim_file_proofs_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_abuses (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            author_id bigint references users(id),
+            version bigint,
+            message text,
+            status varchar(20) NOT NULL,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default now(),
+            deleted boolean default false
+         );
+         CREATE SEQUENCE listing_abuses_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_pricings (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            min_price numeric(8, 2),
+            max_price numeric(8, 2),
+            type varchar(12),
+            currency_id varchar(6) references currencies(id) NOT NULL
+         );
+         CREATE SEQUENCE listing_pricings_id_sequence START WITH 1 INCREMENT BY 1;
+         CREATE UNIQUE INDEX listing_pricings_name_idx ON listing_pricings(listing_id, type);
+
+         CREATE TABLE IF NOT EXISTS listing_ratings (
+         id bigint PRIMARY KEY,
+         listing_id bigint references listings(id),
+         rating numeric(8, 2),
+         version bigint,
+         creation_date timestamp without time zone default now(),
+         last_modification_date timestamp without time zone default now()
+         );
+         CREATE SEQUENCE listing_ratings_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_badges (
+         id bigint PRIMARY KEY,
+         listing_id bigint references listings(id),
+         review_count bigint,
+         favourites bigint,
+         featured boolean default false
+         );
+         CREATE SEQUENCE listing_badges_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS listing_settings (
+            id bigint PRIMARY KEY,
+            listing_id bigint references listings(id),
+            name varchar(255),
+            value TEXT
+         );
+         CREATE SEQUENCE listing_settings_id_sequence START WITH 1 INCREMENT BY 1;
+         CREATE UNIQUE INDEX listing_settings_listing_id_name_uidx ON listing_settings(listing_id, name);
+
+         CREATE TABLE IF NOT EXISTS faqs (
+         id bigint PRIMARY KEY,
+         display_order int,
+         deleted boolean default false,
+         version bigint,
+         creation_date timestamp without time zone default now(),
+         last_modification_date timestamp without time zone default now()
+         );
+         CREATE SEQUENCE faqs_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS faq_descriptions (
+         id bigint PRIMARY KEY,
+         faq_id bigint references faqs(id),
+         language varchar(12),
+         question text,
+         answer text
+         );
+         CREATE SEQUENCE faq_descriptions_id_sequence START WITH 1 INCREMENT BY 1;
+         CREATE UNIQUE INDEX faq_descriptions_name_idx ON faq_descriptions(faq_id, lower(language));
+
+         CREATE TABLE IF NOT EXISTS banners (
+         id bigint PRIMARY KEY,
+         type varchar(7),
+         section varchar(20),
+         version bigint,
+         name varchar(256),
+         display_order bigint,
+         enabled boolean default false,
+         deleted boolean default false,
+         creation_date timestamp without time zone default now(),
+         last_modification_date timestamp without time zone default NULL
+         );
+
+         CREATE TABLE IF NOT EXISTS banner_images (
+         id bigint PRIMARY KEY,
+         client_id varchar(256) NOT NULL,
+         version bigint,
+         banner_id bigint references banners(id) NOT NULL,
+         default_image boolean default false,
+         original_name varchar(256),
+         extension varchar(5),
+         mime_type varchar(256),
+         enabled boolean default false,
+         deleted boolean default false,
+         creation_date timestamp without time zone default now(),
+         last_modification_date timestamp without time zone default NULL
+         );
+
+         CREATE TABLE IF NOT EXISTS customers (
+         id bigint PRIMARY KEY,
+         name varchar(256),
+         display_order int default null,
+         logo text,
+         enabled boolean default false,
+         deleted boolean default false
+         );
+
+         CREATE TABLE IF NOT EXISTS logo_customer_images (
+         id bigint PRIMARY KEY,
+         customer_id bigint references customers(id) NOT NULL,
+         version bigint,
+         client_id varchar(256),
+         original_name varchar(256),
+         extension varchar(5),
+         mime_type varchar(256),
+         deleted boolean default false,
+         creation_date timestamp without time zone default now(),
+         last_modification_date timestamp without time zone default NULL
+         );
+
+         CREATE TABLE IF NOT EXISTS testimonials (
+         id bigint PRIMARY KEY,
+         author varchar(256),
+         location varchar(256),
+         image text,
+         comment text,
+         deleted boolean default false
+         );
+      </sql>
+   </changeSet>
+</databaseChangeLog>

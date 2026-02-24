@@ -1,0 +1,9 @@
+rootProject.name = 'hogoplaces-srvc'
+
+include "api"
+include "api-editor"
+include "core"
+include "infra:persistence:database"
+include "infra:persistence:jpa"
+include "infra:services"
+include "gateway"

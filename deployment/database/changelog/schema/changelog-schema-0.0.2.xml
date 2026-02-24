@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd">
+   <changeSet author="Segue" id="changelog-schema-002" failOnError="true">
+      <comment>Listing - Setup</comment>
+      <sql>
+         CREATE TABLE IF NOT EXISTS categories (
+            id bigint PRIMARY KEY,
+            image text,
+            icon varchar(256),
+            code varchar(256) UNIQUE,
+            parent_id bigint,
+            visible boolean default true,
+            deleted boolean default false,
+            display_on_home_page boolean default false,
+            home_page_color varchar(25)
+         );
+         CREATE SEQUENCE categories_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS category_descriptions (
+            id bigint PRIMARY KEY,
+            category_id bigint references categories(id) NOT NULL,
+            language varchar(12),
+            name varchar(256),
+            description text
+         );
+         CREATE SEQUENCE category_descriptions_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS category_images (
+            id bigint PRIMARY KEY,
+            category_id bigint references categories(id) NOT NULL,
+            version bigint,
+            client_id varchar(256),
+            original_name varchar(256),
+            extension varchar(5),
+            mime_type varchar(256),
+            deleted boolean default false,
+            creation_date timestamp without time zone default now(),
+            last_modification_date timestamp without time zone default NULL
+         );
+
+         CREATE TABLE IF NOT EXISTS features (
+            id varchar(48) PRIMARY KEY,
+            icon  varchar(50),
+            code varchar(256) UNIQUE,
+            visible boolean default true,
+            deleted boolean default false
+         );
+
+         CREATE TABLE IF NOT EXISTS feature_descriptions (
+            id bigint PRIMARY KEY,
+            feature_id varchar(48) references features(id) NOT NULL,
+            language varchar(12),
+            name varchar(100) NOT NULL,
+            description text
+         );
+
+         CREATE TABLE IF NOT EXISTS social_medias (
+            id VARCHAR(20) PRIMARY KEY,
+            type  varchar(25),
+            icon varchar(100) NOT NULL,
+            visible boolean default true
+         );
+
+         CREATE TABLE IF NOT EXISTS newsletter_contacts (
+            id bigint PRIMARY KEY,
+            email_address text,
+            hash text,
+            language varchar(10),
+            creation_date timestamp without time zone,
+            confirmed_date timestamp without time zone,
+            http_referer text,
+            extra text,
+            confirmed boolean default FALSE,
+            deleted boolean default FALSE
+         );
+         CREATE SEQUENCE newsletter_contacts_id_sequence START WITH 1 INCREMENT BY 1;
+
+         CREATE TABLE IF NOT EXISTS contact_us (
+            id bigint PRIMARY KEY,
+            name varchar(256),
+            email_address varchar(256),
+            message text,
+            language varchar(10),
+            creation_date timestamp without time zone,
+            confirmed_date timestamp without time zone,
+            confirmed boolean default FALSE,
+            deleted boolean default FALSE
+         );
+         CREATE SEQUENCE contact_us_id_sequence START WITH 1 INCREMENT BY 1;
+      </sql>
+   </changeSet>
+</databaseChangeLog>

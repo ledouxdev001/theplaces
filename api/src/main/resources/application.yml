@@ -1,0 +1,47 @@
+server:
+  port: 8088
+  forward-headers-strategy: native
+
+spring:
+  application:
+    name: hogoplaces-srvc-server
+  out:
+    ansi:
+      enabled: always
+  datasource:
+    hikari:
+      connectionTimeout: 30000
+      maximumPoolSize: 100
+    url: jdbc:postgresql://localhost:5433/hogoplaces
+    username: hogo
+    password: hogo
+    driver-class-name: org.postgresql.Driver
+    testOnBorrow: true
+    testWhileIdle: true
+    timeBetweenEvictionRunsMillis: 60000
+    minEvictableIdleTimeMillis: 30000
+    validationQuery: SELECT 1
+    max-active: 15
+    max-idle: 10
+    max-wait: 8000
+    poolName: write-datasource
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      show-sql: false
+      generate-ddl: false
+      format_sql: true
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+  sql:
+    init:
+      platform: postgresql
+  servlet:
+    multipart.max-file-size: 5MB
+    multipart.max-request-size: 5MB
+logging:
+  level:
+    com.hogo: DEBUG
+    org.springframework.web: DEBUG
+

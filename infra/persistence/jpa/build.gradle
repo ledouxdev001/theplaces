@@ -1,0 +1,26 @@
+plugins {
+    id 'java'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+}
+
+dependencies {
+    implementation project(':core')
+
+    implementation 'org.springframework:spring-context:5.3.23'
+    implementation 'org.springframework.data:spring-data-jpa:2.7.5'
+
+    testImplementation 'org.assertj:assertj-core:3.13.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:4.8.0'
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+
+test {
+    useJUnitPlatform()
+}
+
+
+

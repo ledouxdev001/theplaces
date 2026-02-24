@@ -1,0 +1,118 @@
+plugins {
+	id 'java'
+	id 'idea'
+	id 'eclipse'
+	id 'java-library'
+	id 'maven-publish'
+	id "com.jfrog.artifactory" version "4.29.2"
+}
+
+group = 'com.hogo.places'
+version = '0.0.1-SNAPSHOT'
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+	developmentOnly
+	runtimeClasspath {
+		extendsFrom developmentOnly
+	}
+}
+
+subprojects {
+	apply plugin: 'java'
+	apply plugin: 'maven-publish'
+	group = 'com.hogo.places.srvc'
+	version = '0.0.1'
+
+	repositories {
+		mavenCentral()
+		mavenLocal()
+		maven {
+			url "${artifactory_contextUrl}/libs-release"
+			credentials {
+				username "${artifactory_user}"
+				password "${artifactory_token}"
+			}
+		}
+		maven {
+			url "${artifactory_contextUrl}/libs-snapshot-local"
+			credentials {
+				username "${artifactory_user}"
+				password "${artifactory_token}"
+			}
+		}
+		maven {
+			url "${artifactory_contextUrl}/libs-release-local"
+			credentials {
+				username "${artifactory_user}"
+				password "${artifactory_token}"
+			}
+		}
+		maven {
+			url "${artifactory_contextUrl}/ext-release-local"
+			credentials {
+				username "${artifactory_user}"
+				password "${artifactory_token}"
+			}
+		}
+		maven {
+			url "https://repository.ops4j.org/maven2"
+		}
+	}
+
+	publishing {
+		publications {
+			mavenJava(MavenPublication) {
+				from components.java
+			}
+		}
+		repositories {
+			maven {
+				credentials {
+					username "${artifactory_user}"
+					password "${artifactory_token}"
+				}
+				if(project.version.endsWith('-SNAPSHOT'))
+					url "${artifactory_contextUrl}/libs-snapshot-local"
+				else
+					url "${artifactory_contextUrl}/libs-release-local"
+			}
+		}
+	}
+
+	artifactory {
+		contextUrl = "${artifactory_contextUrl}"   //The base Artifactory URL if not overridden by the publisher/resolver
+		publish {
+			repository {
+				if(it.version.endsWith('-SNAPSHOT'))
+					repoKey = 'libs-snapshot-local'
+				else
+					repoKey = 'libs-release-local'
+
+				username = "${artifactory_user}"
+				password = "${artifactory_token}"
+
+			}
+			defaults {
+				publications ('mavenJava')
+			}
+		}
+		resolve {
+			repository {
+				repoKey = 'libs-release'
+				username = "${artifactory_user}"
+				password = "${artifactory_token}"
+
+			}
+		}
+	}
+
+	tasks.withType(Jar) {
+		destinationDirectory = file("$rootDir/artifacts")
+	}
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'

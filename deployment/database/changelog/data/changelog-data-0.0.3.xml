@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<databaseChangeLog 
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog/1.9" 
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog/1.9
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-1.9.xsd"> 
+  <changeSet author="Segue" id="changelog-data-004" failOnError="true">
+	  <comment>Insertion features and social media</comment>
+	  <sql>
+		  INSERT INTO features(id, icon, code) VALUES('accept_bank', 'la la-cc-mastercard', 'accept_bank');
+		  INSERT INTO features(id, icon, code) VALUES('parking_bicycle', 'la la-bicycle', 'parking_bicycle');
+		  INSERT INTO features(id, icon, code) VALUES('accept_wheel_chair', 'la la-wheelchair', 'accept_wheel_chair');
+		  INSERT INTO features(id, icon, code) VALUES('internet', 'la la-wifi', 'internet');
+		  INSERT INTO features(id, icon, code) VALUES('parking_car', 'la la-car', 'parking_car');
+		  INSERT INTO features(id, icon, code) VALUES('security_camera', 'la la-camera', 'security_camera');
+		  INSERT INTO features(id, icon, code) VALUES('bus_coverage', 'la la-bus', 'bus_coverage');
+		  INSERT INTO features(id, icon, code) VALUES('shopping', 'la la-bus', 'shopping');
+		  INSERT INTO features(id, icon, code) VALUES('travel_booking', 'la la-bus', 'travel_booking');
+
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(1, 'accept_bank', 'EN', 'Accepts Bank Cards');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(2, 'accept_bank', 'FR', 'Accepte les cartes bancaires');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(3, 'parking_bicycle', 'EN', 'Bicycle Parking');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(4, 'parking_bicycle', 'FR', 'Stationnement pour vélos');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(5, 'accept_wheel_chair', 'EN', 'Wheel Chair');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(6, 'accept_wheel_chair', 'FR', 'Fauteuil Roulant');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(7, 'internet', 'EN', 'Internet');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(8, 'internet', 'FR', 'Internet');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(9, 'parking_car', 'EN', 'Car Parking');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(10, 'parking_car', 'FR', 'Stationnement pour voitures');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(11, 'security_camera', 'EN', 'Camera security');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(12, 'security_camera', 'FR', 'Caméra de sécurité');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(13, 'bus_coverage', 'EN', 'Covered by bus');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(14, 'bus_coverage', 'FR', 'Couvert par le bus');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(15, 'shopping', 'EN', 'Shopping');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(16, 'shopping', 'FR', 'Achats');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(17, 'travel_booking', 'EN', 'Travel Booking');
+		  INSERT INTO feature_descriptions(id, feature_id, language, name) VALUES(18, 'travel_booking', 'FR', 'Réservation de voyage');
+
+
+		  INSERT INTO social_medias(id, type, icon) VALUES('facebook', 'FACEBOOK', 'fab fa-facebook');
+		  INSERT INTO social_medias(id, type, icon) VALUES('twitter', 'TWITTER', 'fab fa-twitter');
+		  INSERT INTO social_medias(id, type, icon) VALUES('instagram', 'INSTAGRAM', 'fab fa-instagram');
+		  INSERT INTO social_medias(id, type, icon) VALUES('youtube', 'YOUTUBE', 'fab fa-youtube');
+		  INSERT INTO social_medias(id, type, icon) VALUES('linkedIn', 'LINKEDIN', 'fab fa-linkedin-in');
+		  INSERT INTO social_medias(id, type, icon) VALUES('tiktok', 'TIKTOK', 'fab fa-tiktok');
+		</sql>
+  </changeSet>
+</databaseChangeLog>
