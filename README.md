@@ -1,7 +1,7 @@
-# HOGO Places Server
+# The Places Server
 
  ## Development
- HOGO Places Server is written in Java 17.
+ The Places Server is written in Java 17.
  
  ### Tools
  You may, or may not, depending on your current setup, need the following tools:
