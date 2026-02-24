@@ -1,4 +1,4 @@
-# The Places Server
+# The Places 
 
  ## Development
  The Places Server is written in Java 17.
